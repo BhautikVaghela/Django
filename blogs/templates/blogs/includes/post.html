@@ -1,0 +1,14 @@
+{% load static %}
+<li>
+    <article>
+        <a href="{% url 'blog-post' blog.slug %}">
+            {{ blog.title }}
+        </a>
+
+        <img src="{% static 'blogs/images/'|add:blog.image %}" alt="{{ blog.title }}">
+        <div>
+            <h3>{{ blog.title }}</h3>
+            <p>{{ blog.preview }}</p>
+        </div>
+    </article>
+</li>

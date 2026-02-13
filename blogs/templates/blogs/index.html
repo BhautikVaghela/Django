@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'blogs/app.css' %}">
+{% endblock %}
+
+{% block page_title %}
+Our blog post home page
+{% endblock %}
+
+
+{% block body_content %} 
+
+<header>
+    <h1>
+        Home Page
+    </h1>
+   
+    </nav>
+</header>
+
+<section>
+    <header>
+        <h1>My personal Blog Post ....</h1>
+        <h2>Write about Python and related stuff</h2>
+        <img src="{% static 'blogs/images/pandas.jpg' %}" alt="Author" srcset="">
+    </header>
+</section>
+
+<section>
+    <h2>Featured post</h2>
+    <ul>
+        {% for blog in latest_blogs %}
+            {% include "blogs/includes/post.html" %}
+        {% endfor %}
+    </ul>
+</section>
+
+<section>
+    <h2>About the Author</h2>
+    <p>The Author has 10 + years of experience in Python and Django development.
+        he also writes blogs on various tech topics.
+    </p>
+    <p>Contact the author on whatsapp.email@example.com</p>
+</section>
+{% endblock %}

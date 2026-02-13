@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'blogs/app.css' %}">
+{% endblock %}
+
+{% block page_title %}
+All posts
+{% endblock %}
+
+{% block body_content %}
+<section>
+    <h2>All My Posts</h2>
+
+    <ul>
+        {% for blog in blogs %}
+            {% include "blogs/includes/post.html" %}
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}
